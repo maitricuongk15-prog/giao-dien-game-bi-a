@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Billiards Shop</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#11d452",
+              "primary-dark": "#0ea640",
+              "background-light": "#f6f8f6",
+              "background-dark": "#102216",
+              "surface-dark": "#1a3826",
+              "surface-highlight": "#23482f",
+            },
+            fontFamily: {
+              display: ["Spline Sans", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              lg: "1.5rem",
+              xl: "2rem",
+              "2xl": "3rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Hide scrollbar for Chrome, Safari and Opera */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      /* Hide scrollbar for IE, Edge and Firefox */
+      .no-scrollbar {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-black"
+  >
+    <div
+      class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-24"
+    >
+      <!-- Header Section -->
+      <header
+        class="sticky top-0 z-50 flex flex-col gap-2 bg-background-dark/95 backdrop-blur-md p-4 pb-2 border-b border-white/5"
+      >
+        <div class="flex items-center justify-between h-12">
+          <!-- Back Button -->
+          <button
+            class="text-white flex size-10 items-center justify-center rounded-full hover:bg-white/10 active:scale-95 transition-all"
+          >
+            <span class="material-symbols-outlined text-[24px]"
+              >arrow_back</span
+            >
+          </button>
+          <!-- Title -->
+          <h1 class="text-white tracking-wide text-lg font-bold">Cửa Hàng</h1>
+          <!-- Placeholder for spacing balance -->
+          <div class="size-10"></div>
+        </div>
+        <!-- Currency Wallet -->
+        <div class="flex items-center justify-between px-2 pt-1">
+          <div class="flex items-center gap-4 w-full">
+            <!-- Gold -->
+            <div
+              class="flex flex-1 items-center justify-between bg-surface-dark rounded-full pl-2 pr-4 py-1.5 border border-white/5"
+            >
+              <div class="flex items-center gap-2">
+                <div
+                  class="flex items-center justify-center size-6 rounded-full bg-yellow-500/20"
+                >
+                  <span
+                    class="material-symbols-outlined text-yellow-400 text-[18px] fill-1"
+                    >monetization_on</span
+                  >
+                </div>
+                <span class="text-xs font-medium text-gray-300">Gold</span>
+              </div>
+              <span class="text-white text-sm font-bold tracking-wide"
+                >15,000</span
+              >
+            </div>
+            <!-- Gems -->
+            <div
+              class="flex flex-1 items-center justify-between bg-surface-dark rounded-full pl-2 pr-4 py-1.5 border border-white/5"
+            >
+              <div class="flex items-center gap-2">
+                <div
+                  class="flex items-center justify-center size-6 rounded-full bg-purple-500/20"
+                >
+                  <span
+                    class="material-symbols-outlined text-purple-400 text-[18px] fill-1"
+                    >diamond</span
+                  >
+                </div>
+                <span class="text-xs font-medium text-gray-300">Gems</span>
+              </div>
+              <span class="text-white text-sm font-bold tracking-wide"
+                >250</span
+              >
+            </div>
+          </div>
+        </div>
+      </header>
+      <!-- Navigation Tabs -->
+      <div
+        class="sticky top-[108px] z-40 bg-background-dark pt-2 pb-4 px-4 overflow-x-hidden border-b border-white/5 shadow-2xl shadow-black/20"
+      >
+        <div class="flex gap-3 overflow-x-auto no-scrollbar">
+          <button
+            class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary pl-5 pr-5 shadow-[0_0_15px_rgba(17,212,82,0.4)] transition-transform active:scale-95"
+          >
+            <span class="text-background-dark text-sm font-bold leading-normal"
+              >Gậy Bi-a</span
+            >
+          </button>
+          <button
+            class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-dark border border-white/10 pl-5 pr-5 transition-colors hover:bg-surface-highlight active:scale-95"
+          >
+            <span class="text-gray-300 text-sm font-medium leading-normal"
+              >Bàn Bi-a</span
+            >
+          </button>
+          <button
+            class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-dark border border-white/10 pl-5 pr-5 transition-colors hover:bg-surface-highlight active:scale-95"
+          >
+            <span class="text-gray-300 text-sm font-medium leading-normal"
+              >Hiệu ứng</span
+            >
+          </button>
+          <button
+            class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-dark border border-white/10 pl-5 pr-5 transition-colors hover:bg-surface-highlight active:scale-95"
+          >
+            <span class="text-gray-300 text-sm font-medium leading-normal"
+              >Tiền tệ</span
+            >
+          </button>
+          <button
+            class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-surface-dark border border-white/10 pl-5 pr-5 transition-colors hover:bg-surface-highlight active:scale-95"
+          >
+            <span class="text-gray-300 text-sm font-medium leading-normal"
+              >Avatar</span
+            >
+          </button>
+        </div>
+      </div>
+      <!-- Scrollable Content -->
+      <div class="flex flex-col gap-6 p-4">
+        <!-- Hero Banner -->
+        <div class="@container">
+          <div
+            class="relative w-full overflow-hidden rounded-2xl bg-surface-dark shadow-lg h-[200px] group cursor-pointer"
+          >
+            <div
+              class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+              data-alt="Epic cinematic banner showing a glowing legendary pool cue on a dark table"
+              style="
+                background-image: linear-gradient(
+                    0deg,
+                    rgba(16, 34, 22, 0.9) 0%,
+                    rgba(16, 34, 22, 0.2) 60%
+                  ),
+                  url('https://lh3.googleusercontent.com/aida-public/AB6AXuDvftY_SKdpoO1QB6YWSQKZLzrXDl1zGEE-byeoLzvER91F_7Q22TAmlV_3er-CdVnjE-IWVf6_O1ybS-LfS83ZGjSppjEmEX1acEmT7Few7A6Wj3IlilxMCiaBIN5T7sGIYOn1sDxEqzUgliJ3KnMT4BtOKEl7UfXeZyalVzJYCFkkunRJahVpYYsUd3SxDgVqs3FVA32-TrhLmrSEdZALbzxpOXIGh_jqJ37aIBqBNwVFvXbWtSz3fw6WFvflzs3Q6-uK-Q4XXFxi');
+              "
+            ></div>
+            <div class="absolute inset-0 flex flex-col justify-end p-5">
+              <div
+                class="mb-2 inline-flex w-fit items-center gap-1 rounded-md bg-red-500/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm"
+              >
+                HOT DEAL
+              </div>
+              <h2 class="text-2xl font-bold text-white leading-tight mb-1">
+                Gói Rồng Thần
+              </h2>
+              <p class="text-gray-300 text-sm mb-3 line-clamp-1">
+                Sở hữu ngay gậy huyền thoại và 50k vàng
+              </p>
+              <button
+                class="w-full h-10 bg-primary hover:bg-primary-dark text-background-dark font-bold text-sm rounded-full flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >shopping_bag</span
+                >
+                Mua Ngay - 99k
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- Section Title -->
+        <div class="flex items-center justify-between">
+          <h3 class="text-white text-lg font-bold">Gậy Huyền Thoại</h3>
+          <button
+            class="text-primary text-sm font-semibold hover:text-primary-dark"
+          >
+            Xem tất cả
+          </button>
+        </div>
+        <!-- Items Grid -->
+        <div class="grid grid-cols-2 gap-4">
+          <!-- Card 1 -->
+          <div
+            class="group relative flex flex-col gap-3 rounded-2xl bg-surface-dark p-3 shadow-md border border-white/5 transition-all hover:-translate-y-1 hover:shadow-[0_4px_20px_rgba(17,212,82,0.15)]"
+          >
+            <div
+              class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-black/40"
+            >
+              <div
+                class="absolute inset-0 bg-cover bg-center"
+                data-alt="Close up of a neon red dragon themed pool cue"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCnK1k4AwG56CydGA-dS2V3jK3vj6vKDxkyDfHFVB40TN1Rj-wZu3jS9hTsvIQu4reG_PRGku9DdcjaoIrSETZX7QNc1Px3UttWAolWgjYSUmNE_w-zg54tQAjBKEBkbLtRrg1AkqSQrCS5waOBHGIkuD4MfUIPdJ9cLj9z0ITfGCicn1ckMjUI65B4WbsK0w4VteGICc_YgtuuQCp8PjTJ-li0sEH3JsUpjuaZNviQ3zgqagoIfYj1k6hTUqTct3nS3ziLD90XV1YS');
+                "
+              ></div>
+              <div
+                class="absolute top-2 right-2 rounded-full bg-black/60 backdrop-blur-sm p-1"
+              >
+                <span
+                  class="material-symbols-outlined text-primary text-[16px] block"
+                  >bolt</span
+                >
+              </div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <p class="text-white text-base font-bold leading-tight truncate">
+                Gậy Rồng Lửa
+              </p>
+              <div class="flex items-center gap-2">
+                <span
+                  class="material-symbols-outlined text-orange-400 text-[14px]"
+                  >local_fire_department</span
+                >
+                <p class="text-gray-400 text-xs font-medium">Lực bắn +15%</p>
+              </div>
+            </div>
+            <button
+              class="mt-auto flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary-dark active:bg-primary text-background-dark font-bold text-sm transition-colors"
+            >
+              <span>5,000</span>
+              <span class="material-symbols-outlined text-[16px] fill-1"
+                >monetization_on</span
+              >
+            </button>
+          </div>
+          <!-- Card 2 -->
+          <div
+            class="group relative flex flex-col gap-3 rounded-2xl bg-surface-dark p-3 shadow-md border border-white/5 transition-all hover:-translate-y-1 hover:shadow-[0_4px_20px_rgba(17,212,82,0.15)]"
+          >
+            <div
+              class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-black/40"
+            >
+              <div
+                class="absolute inset-0 bg-cover bg-center"
+                data-alt="Futuristic neon blue pool cue floating in dark space"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCscBbV-ktzZfuKbXJbKjUmOyUEeItxWb3rU8sMQaFm2s-cX-SSiotIbMK0xhQE3NyvviiURVCpYgYnMKhEUnTjLH-YFVVjEKJhbd_rY5bh5Z3JGLLbw50qdap4dhvbeHVGUJXxldDqGgxPlW2E9dEGhwpkXGxAWsHSAYlSPXHexgpj7D4yPs3a5IInGK6WWZ5AZYrbeL9fROzLZxDcJ32P3lCfaZ1jOPyJlqngAsOG5PAQR3QFSJVS-D3UlQiqvZ-nu7swtoQ8BowC');
+                "
+              ></div>
+              <div
+                class="absolute top-2 left-2 rounded-md bg-purple-500/80 px-1.5 py-0.5 text-[10px] font-bold text-white"
+              >
+                NEW
+              </div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <p class="text-white text-base font-bold leading-tight truncate">
+                Neon Striker
+              </p>
+              <div class="flex items-center gap-2">
+                <span
+                  class="material-symbols-outlined text-blue-400 text-[14px]"
+                  >my_location</span
+                >
+                <p class="text-gray-400 text-xs font-medium">Ngắm +10%</p>
+              </div>
+            </div>
+            <button
+              class="mt-auto flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition-colors border border-white/10"
+            >
+              <span>20</span>
+              <span
+                class="material-symbols-outlined text-purple-400 text-[16px] fill-1"
+                >diamond</span
+              >
+            </button>
+          </div>
+          <!-- Card 3 -->
+          <div
+            class="group relative flex flex-col gap-3 rounded-2xl bg-surface-dark p-3 shadow-md border border-white/5 transition-all hover:-translate-y-1 hover:shadow-[0_4px_20px_rgba(17,212,82,0.15)]"
+          >
+            <div
+              class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-black/40"
+            >
+              <div
+                class="absolute inset-0 bg-cover bg-center"
+                data-alt="Elegant wooden pool cue with gold inlays"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBkvfnTyBNpLHZSdTWJuh70ydpjhjgqtPh5uXgibnXdUJbFDgcrMVNcjcqQE8Bhdq6HBD6fkWxKqNf6F6k8hxmCVhwcTZmWxobPqYuRZ9957DsH_lh2GA2s2TPNxKB7PrQBAyOguQK502PNhb_stUidOol6iWZEoN1toC9lHYzgpFYdnWFd2MowkS-RSI2_fsBChM5TtQPVJvWonv4oAxkVZXPPouBODAPOQe0yexdfijCwlPMquItT_B6pOwfLY-ZGhshdUf3Aef0M');
+                "
+              ></div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <p class="text-white text-base font-bold leading-tight truncate">
+                Vua Gỗ Sồi
+              </p>
+              <div class="flex items-center gap-2">
+                <span
+                  class="material-symbols-outlined text-yellow-400 text-[14px]"
+                  >stars</span
+                >
+                <p class="text-gray-400 text-xs font-medium">Xoáy +8%</p>
+              </div>
+            </div>
+            <button
+              class="mt-auto flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition-colors border border-white/10"
+            >
+              <span>3,500</span>
+              <span
+                class="material-symbols-outlined text-yellow-400 text-[16px] fill-1"
+                >monetization_on</span
+              >
+            </button>
+          </div>
+          <!-- Card 4 -->
+          <div
+            class="group relative flex flex-col gap-3 rounded-2xl bg-surface-dark p-3 shadow-md border border-white/5 transition-all hover:-translate-y-1 hover:shadow-[0_4px_20px_rgba(17,212,82,0.15)]"
+          >
+            <div
+              class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-black/40"
+            >
+              <div
+                class="absolute inset-0 bg-cover bg-center"
+                data-alt="High tech carbon fiber pool cue"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAHk9uv4-zl9zfPVTM9IuTUlFn0o1okPX5GimQcfH29kEaUiW9Q4LvwgBcRTWsN6S5mP_LICFqyED7i09fazG84-nZxZzQwM3y0_DBzEePE_KUTGycC5GxHhTVHgT6oC663dfO-ZGLWgwbhmv6jkJrJWcAs0lBP01yUOGTNjQuXLqCKwxEmtikBtA1sJSgqmGoMtHFd-doySnCr_HSZxszVepzHV61seL_Ra1Dk-2-qOoQYgWAYwl8zU325GedLxI6Gns-x-XEauiJq');
+                "
+              ></div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <p class="text-white text-base font-bold leading-tight truncate">
+                Carbon Pro
+              </p>
+              <div class="flex items-center gap-2">
+                <span
+                  class="material-symbols-outlined text-green-400 text-[14px]"
+                  >speed</span
+                >
+                <p class="text-gray-400 text-xs font-medium">Tốc độ +12%</p>
+              </div>
+            </div>
+            <button
+              class="mt-auto flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gray-600 cursor-not-allowed opacity-50 text-white font-bold text-sm transition-colors"
+              disabled=""
+            >
+              <span>Cấp 10</span>
+              <span class="material-symbols-outlined text-[16px]">lock</span>
+            </button>
+          </div>
+        </div>
+        <!-- Horizontal Scroll Section for Tables -->
+        <div class="flex flex-col gap-3 mt-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-white text-lg font-bold">Bàn Thi Đấu</h3>
+          </div>
+          <div class="flex overflow-x-auto gap-4 no-scrollbar pb-2">
+            <!-- Table Card 1 -->
+            <div
+              class="shrink-0 w-[280px] bg-surface-dark rounded-2xl overflow-hidden border border-white/5 shadow-md"
+            >
+              <div
+                class="h-32 w-full bg-cover bg-center relative"
+                data-alt="Classic green pool table felt texture"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCMWdzrH4MthIWxMajvE2OlACtwVkKGDOmPyPf9AoIwqc_u8syVzx8GrOxBedV07iDvWUBUcO6QwYEMDU0i4UFTO2So3nUBjMUXarHezwRker9t2qW_clgRnWAQseRXsMIJ-ELXS3sJY6mwD-sUpe4mlYCgmvfsni1coEgdR8VyNlY-H4YJcLNzpLnAiT-wFcv79Zj_bQac4zU24VbfeFvoH28a7fjrclG5NqalhC3Gwsoef4PggZJdeVaCahxRu48PrQIZnE0b2Pun');
+                "
+              >
+                <div
+                  class="absolute top-2 right-2 bg-black/60 backdrop-blur text-white text-[10px] font-bold px-2 py-1 rounded"
+                >
+                  Cổ Điển
+                </div>
+              </div>
+              <div class="p-4 flex items-center justify-between">
+                <div>
+                  <h4 class="text-white font-bold">Classic Green</h4>
+                  <p class="text-primary text-xs">Đang sử dụng</p>
+                </div>
+                <button
+                  class="bg-white/10 size-10 rounded-full flex items-center justify-center text-primary"
+                >
+                  <span class="material-symbols-outlined">check</span>
+                </button>
+              </div>
+            </div>
+            <!-- Table Card 2 -->
+            <div
+              class="shrink-0 w-[280px] bg-surface-dark rounded-2xl overflow-hidden border border-white/5 shadow-md"
+            >
+              <div
+                class="h-32 w-full bg-cover bg-center relative"
+                data-alt="Deep blue professional pool table cloth"
+                style="
+                  background-image: linear-gradient(
+                      0deg,
+                      rgba(0, 0, 0, 0.2),
+                      rgba(0, 0, 0, 0)
+                    ),
+                    url('https://lh3.googleusercontent.com/aida-public/AB6AXuAPsqCxiCYVeUKt7YAQpEdwbqrB9hyCKgEdZU50MOY6cqrOL0FDN9AZiDid2d7ZK77221HwpZEF29y7OQjVBWqhPPmXjYWeWny2JSE4JpcDVvt0VWtqdGJkWumcfDnp99orUztEO4mNN2aoQxpoN04I2YWzz8NgdNyB7zqj_CsjSHD4v6ed0gnkTX3lMXs3R8tI-l3ZmeabWq_ylTM6wklPHl5UEUAXMs6ZSTudmq-1moJ2XhoGQyS8RyjAbEYvsjBJdAVIV6EPmBF4');
+                "
+              ></div>
+              <div class="p-4 flex items-center justify-between">
+                <div>
+                  <h4 class="text-white font-bold">Midnight Blue</h4>
+                  <p class="text-gray-400 text-xs">Giảm ma sát</p>
+                </div>
+                <button
+                  class="bg-primary hover:bg-primary-dark h-9 px-4 rounded-full flex items-center justify-center gap-1 text-background-dark font-bold text-sm"
+                >
+                  <span>1,000</span>
+                  <span class="material-symbols-outlined text-[16px] fill-1"
+                    >monetization_on</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom Navigation -->
+      <nav
+        class="fixed bottom-0 left-0 right-0 bg-white dark:bg-surface-dark border-t border-slate-200 dark:border-[#2a4535] px-6 py-3 pb-5 flex justify-between items-center z-20 shadow-[0_-4px_20px_rgba(0,0,0,0.2)]"
+      >
+        <!-- HOME -->
+        <a
+          href="index.html"
+          class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors group"
+        >
+          <span
+            class="material-symbols-outlined !text-[28px] group-hover:scale-110 transition-transform"
+            >home</span
+          >
+          <span class="text-[10px] font-medium tracking-wide">Home</span>
+        </a>
+
+        <!-- SHOP (ACTIVE) -->
+        <a
+          href="shop.html"
+          class="flex flex-col items-center gap-1 text-primary group"
+        >
+          <div class="relative">
+            <span
+              class="material-symbols-outlined !text-[28px] group-hover:scale-110 transition-transform fill-1"
+              >storefront</span
+            >
+            <span
+              class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full"
+            ></span>
+          </div>
+          <span class="text-[10px] font-bold tracking-wide">Shop</span>
+        </a>
+
+        <!-- CENTER -->
+        <a
+          href="play.html"
+          class="flex flex-col items-center justify-center -mt-8 size-14 rounded-full bg-primary text-background-dark shadow-lg shadow-primary/40 hover:scale-105 active:scale-95 transition-all"
+        >
+          <span class="material-symbols-outlined !text-[32px]">
+            sports_esports
+          </span>
+        </a>
+
+        <!-- RANK -->
+        <a
+          href="leaderboard.html"
+          class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors group"
+        >
+          <span
+            class="material-symbols-outlined !text-[28px] group-hover:scale-110 transition-transform"
+            >leaderboard</span
+          >
+          <span class="text-[10px] font-medium tracking-wide">Rank</span>
+        </a>
+
+        <!-- CUES -->
+        <a
+          href="profile.html"
+          class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors group"
+        >
+          <span
+            class="material-symbols-outlined !text-[28px] group-hover:scale-110 transition-transform"
+            >inventory_2</span
+          >
+          <span class="text-[10px] font-medium tracking-wide">Cues</span>
+        </a>
+      </nav>
+    </div>
+  </body>
+</html>

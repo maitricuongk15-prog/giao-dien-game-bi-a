@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Billiards Leaderboard</title>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#11d493",
+              "background-light": "#f6f8f7",
+              "background-dark": "#10221c",
+              "surface-dark": "#162e26",
+              "surface-lighter": "#23483c",
+            },
+            fontFamily: {
+              display: ["Spline Sans", "sans-serif"],
+              body: ["Noto Sans", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              lg: "2rem",
+              xl: "3rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-background-dark"
+  >
+    <div
+      class="relative flex h-full min-h-screen w-full flex-col overflow-hidden mx-auto max-w-md shadow-2xl"
+    >
+      <!-- Header Section -->
+      <header
+        class="flex flex-col bg-background-light dark:bg-background-dark pt-2 sticky top-0 z-20"
+      >
+        <!-- Top Bar -->
+        <div class="flex items-center px-4 py-3 justify-between">
+          <a
+            href="index.html"
+            class="text-slate-900 dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+          >
+            <span class="material-symbols-outlined text-2xl">arrow_back</span>
+          </a>
+          <h1
+            class="text-slate-900 dark:text-white text-xl font-bold leading-tight tracking-tight flex-1 text-center pr-10"
+          >
+            Leaderboard
+          </h1>
+          <!-- Search hidden or kept minimal -->
+        </div>
+        <!-- Segmented Control (Timeframes) -->
+        <div class="px-4 pb-2">
+          <div
+            class="flex h-12 w-full items-center justify-center rounded-full bg-slate-200 dark:bg-surface-lighter p-1 relative"
+          >
+            <!-- Active Indicator Background (Visual trickery usually needs JS, but we can style the checked input sibling) -->
+            <label class="flex-1 text-center relative cursor-pointer z-10">
+              <input
+                checked=""
+                class="peer sr-only"
+                name="timeframe"
+                type="radio"
+                value="weekly"
+              />
+              <div
+                class="h-10 flex items-center justify-center rounded-full text-sm font-bold text-slate-500 dark:text-gray-400 peer-checked:bg-white dark:peer-checked:bg-primary peer-checked:text-slate-900 dark:peer-checked:text-background-dark peer-checked:shadow-sm transition-all duration-200"
+              >
+                Weekly
+              </div>
+            </label>
+            <label class="flex-1 text-center relative cursor-pointer z-10">
+              <input
+                class="peer sr-only"
+                name="timeframe"
+                type="radio"
+                value="monthly"
+              />
+              <div
+                class="h-10 flex items-center justify-center rounded-full text-sm font-bold text-slate-500 dark:text-gray-400 peer-checked:bg-white dark:peer-checked:bg-primary peer-checked:text-slate-900 dark:peer-checked:text-background-dark peer-checked:shadow-sm transition-all duration-200"
+              >
+                Monthly
+              </div>
+            </label>
+            <label class="flex-1 text-center relative cursor-pointer z-10">
+              <input
+                class="peer sr-only"
+                name="timeframe"
+                type="radio"
+                value="alltime"
+              />
+              <div
+                class="h-10 flex items-center justify-center rounded-full text-sm font-bold text-slate-500 dark:text-gray-400 peer-checked:bg-white dark:peer-checked:bg-primary peer-checked:text-slate-900 dark:peer-checked:text-background-dark peer-checked:shadow-sm transition-all duration-200"
+              >
+                All-Time
+              </div>
+            </label>
+          </div>
+        </div>
+        <!-- Filter Chips (Categories) -->
+        <div
+          class="flex gap-2 px-4 py-2 overflow-x-auto no-scrollbar pb-4 mask-fade-right"
+        >
+          <button
+            class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary text-background-dark px-5 shadow-lg shadow-primary/20 transition-transform active:scale-95"
+          >
+            <span class="text-sm font-bold">Global</span>
+          </button>
+          <button
+            class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-lighter text-slate-700 dark:text-gray-300 border border-slate-200 dark:border-white/10 px-5 transition-transform active:scale-95 hover:bg-slate-50 dark:hover:bg-white/5"
+          >
+            <span class="text-sm font-medium">Friends</span>
+          </button>
+          <button
+            class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-lighter text-slate-700 dark:text-gray-300 border border-slate-200 dark:border-white/10 px-5 transition-transform active:scale-95 hover:bg-slate-50 dark:hover:bg-white/5"
+          >
+            <span class="text-sm font-medium">Country</span>
+          </button>
+          <button
+            class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-surface-lighter text-slate-700 dark:text-gray-300 border border-slate-200 dark:border-white/10 px-5 transition-transform active:scale-95 hover:bg-slate-50 dark:hover:bg-white/5"
+          >
+            <span class="text-sm font-medium">Clubs</span>
+          </button>
+        </div>
+        <!-- Gradient Overlay for smooth scroll transition -->
+        <div
+          class="h-4 bg-gradient-to-b from-background-light dark:from-background-dark to-transparent w-full pointer-events-none absolute bottom-[-16px] z-10"
+        ></div>
+      </header>
+      <!-- Main Content Area -->
+      <main class="flex-1 flex flex-col overflow-y-auto pb-24 relative">
+        <!-- Podium (Top 3) -->
+        <div class="pt-6 pb-8 px-4 relative">
+          <!-- Decorative background elements -->
+          <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-[300px] bg-primary/10 blur-[60px] rounded-full pointer-events-none"
+          ></div>
+          <div class="flex items-end justify-center gap-2 sm:gap-6">
+            <!-- Rank 2 -->
+            <div
+              class="flex flex-col items-center gap-2 relative z-10 order-1 translate-y-4"
+            >
+              <div class="relative">
+                <div
+                  class="size-20 rounded-full border-2 border-slate-300 dark:border-slate-600 p-1 bg-background-light dark:bg-background-dark"
+                >
+                  <div
+                    class="w-full h-full rounded-full bg-cover bg-center"
+                    data-alt="Profile picture of the second place player"
+                    style="
+                      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDt1JeUne6MfxUAdBLi7d8W8GIA7R8kASHTxP64rDRHe1-DTwcDKGH4XtRKD41-3-6_ieSPE--t98ElOSesXjBAKa2VRQm17PkPTI2lH5jzkdMma_sj8nGYPPNpi1dCdg2xKtWD82ypDniVhDSmKdOb4F_ZjgUYLnWFXWGQHIz5t5lJTLEkHm093SXTaAADrfM-jLwT8JOsBCdD5HcdC1PD6gwBpSQy7WYU2MTk5cVWWmf-rVrJDzNcWo-fMrmtBg9oXWD6uY5Gx0AZ');
+                    "
+                  ></div>
+                </div>
+                <div
+                  class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white text-xs font-bold px-2 py-0.5 rounded-full border-2 border-background-light dark:border-background-dark shadow-sm"
+                >
+                  #2
+                </div>
+              </div>
+              <div class="text-center mt-2">
+                <p
+                  class="text-sm font-bold text-slate-800 dark:text-white leading-tight"
+                >
+                  PoolShark
+                </p>
+                <p
+                  class="text-xs font-medium text-slate-500 dark:text-primary/80"
+                >
+                  14,200 pts
+                </p>
+              </div>
+            </div>
+            <!-- Rank 1 -->
+            <div
+              class="flex flex-col items-center gap-2 relative z-20 order-2 -translate-y-2"
+            >
+              <div
+                class="absolute -top-10 text-yellow-400 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] animate-bounce"
+              >
+                <span class="material-symbols-outlined text-[40px] fill-current"
+                  >crown</span
+                >
+              </div>
+              <div class="relative">
+                <div
+                  class="size-28 rounded-full border-4 border-primary p-1 bg-background-light dark:bg-background-dark shadow-[0_0_20px_rgba(17,212,147,0.4)]"
+                >
+                  <div
+                    class="w-full h-full rounded-full bg-cover bg-center"
+                    data-alt="Profile picture of the first place player"
+                    style="
+                      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAHtUCc5edwGrOyVUpGAwSnZe8nQgAZOzDkeTUMj7UZxmeqZELO_UxX2FF9WAdcLiEB1BKdGgu2GlroCjBelCBigLWbcEXUyZTI1trrYVYkG_aYWE8lVaPjhXJ_vp7ubYL3BKjPgs2o5FpxWPvCXno54NefbhYAA3WadF497EOUeCXX534xmz3UBMgYMzKzzu0toAVMm80MmxEVKIAksFbntBf6PrCjCRDDT6hRcKp_0bnTak98-hf4VWg0iTzs-9zDp6zSdtS1-Z4K');
+                    "
+                  ></div>
+                </div>
+                <div
+                  class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-primary text-background-dark text-sm font-bold px-3 py-1 rounded-full border-4 border-background-light dark:border-background-dark shadow-sm"
+                >
+                  #1
+                </div>
+              </div>
+              <div class="text-center mt-2">
+                <p
+                  class="text-base font-bold text-slate-800 dark:text-white leading-tight"
+                >
+                  ProShooter99
+                </p>
+                <p class="text-sm font-bold text-primary">15,400 pts</p>
+              </div>
+            </div>
+            <!-- Rank 3 -->
+            <div
+              class="flex flex-col items-center gap-2 relative z-10 order-3 translate-y-4"
+            >
+              <div class="relative">
+                <div
+                  class="size-20 rounded-full border-2 border-[#CD7F32] p-1 bg-background-light dark:bg-background-dark"
+                >
+                  <div
+                    class="w-full h-full rounded-full bg-cover bg-center"
+                    data-alt="Profile picture of the third place player"
+                    style="
+                      background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCClNBeAk1Nt9XYbTgDzARZDEq46e784c_XsSd-KitTG-QfJgifmy4SMMzgkFDqVw55eY9s1ptVb-YkTGOHhnQdZ4XllZO-adjhXtEjhj9NQrwJE6QIS1xYVRcazME3OqXjRzy84OSK5k1aueC8L-nmPcVSejvxmjGz2BudO_toLkdaKAPWPtVNeylQQVyQQ4l31CUFMnNKZTZcFqn_SzdPazSe0Pvo-a8POrKiGsdXkkGsfMcXUXnIC1sCaxD_8sf6mCfE_C6yAmpR');
+                    "
+                  ></div>
+                </div>
+                <div
+                  class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-[#CD7F32] text-white text-xs font-bold px-2 py-0.5 rounded-full border-2 border-background-light dark:border-background-dark shadow-sm"
+                >
+                  #3
+                </div>
+              </div>
+              <div class="text-center mt-2">
+                <p
+                  class="text-sm font-bold text-slate-800 dark:text-white leading-tight"
+                >
+                  8BallKing
+                </p>
+                <p
+                  class="text-xs font-medium text-slate-500 dark:text-primary/80"
+                >
+                  13,900 pts
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- List of Players (4-10) -->
+        <div class="flex flex-col px-4 gap-3">
+          <!-- Player Item -->
+          <div
+            class="flex items-center gap-4 bg-white dark:bg-surface-dark p-3 rounded-2xl shadow-sm border border-slate-100 dark:border-white/5"
+          >
+            <span
+              class="text-slate-400 dark:text-gray-500 font-bold w-6 text-center text-sm"
+              >04</span
+            >
+            <div
+              class="bg-center bg-no-repeat bg-cover rounded-full h-12 w-12 shrink-0 border border-slate-200 dark:border-white/10"
+              data-alt="Profile picture of Sarah_Billiards"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDz_7oqJuI0JLxpLxcNOsNvd2bTRJSmIxCEaDd9pqlbpjV5A2hOK5EGmx3R_Ks4xkE1a741Oxrq3EpTHCTjo7x5pNNZG9BWfkbGbb5KMiDKdyCUG4tUp0iBpdHSsb0eQicUtfMNHSFepouyu0IzHUT9EaGl6tC0qUGKI4yLhRMPaj7Gdom9yVTqcccRfZAV2wReuplhQdo8v74-wkqmpvbhQqewpXZZTTOx4El_btWLo2vnIaJCbxGGtHYssQRaPi2XCrRKui4iGRyG');
+              "
+            ></div>
+            <div class="flex flex-col flex-1 min-w-0">
+              <p
+                class="text-slate-900 dark:text-white text-base font-semibold leading-tight truncate"
+              >
+                Sarah_Billiards
+              </p>
+              <p
+                class="text-slate-500 dark:text-gray-400 text-xs font-medium truncate"
+              >
+                Wins: 342
+              </p>
+            </div>
+            <div class="text-right">
+              <p class="text-primary font-bold text-sm">12,100</p>
+              <button
+                class="bg-primary/10 hover:bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full mt-1 transition-colors"
+              >
+                Challenge
+              </button>
+            </div>
+          </div>
+          <!-- Player Item -->
+          <div
+            class="flex items-center gap-4 bg-white dark:bg-surface-dark p-3 rounded-2xl shadow-sm border border-slate-100 dark:border-white/5"
+          >
+            <span
+              class="text-slate-400 dark:text-gray-500 font-bold w-6 text-center text-sm"
+              >05</span
+            >
+            <div
+              class="bg-center bg-no-repeat bg-cover rounded-full h-12 w-12 shrink-0 border border-slate-200 dark:border-white/10"
+              data-alt="Profile picture of MikeTheCue"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCikimU6U_CyCtaTrZpeaJEij_0wZ9ws7Gr6jwTHUhQAONeNJ7dBNCJhmzwg-Z1gtadCadHImuqmPygiX7PqxbyKdiFah-MMDYBMmetUtsq9lMOj9EcQ0JTZPE8kai1Hq523N_8X9_9Y4aa8sUDgDoP6XabLbIOnc_6V6L3NFV98ziy7m_O6jH8xkcU3i1VFE_pxK83XBv7o3v-MXdilu7ebsjA62GLhg6pM3Nk-IlVeFWt6rBUXrnETZT3PNpn1HDAWDOFS6ImrI2P');
+              "
+            ></div>
+            <div class="flex flex-col flex-1 min-w-0">
+              <p
+                class="text-slate-900 dark:text-white text-base font-semibold leading-tight truncate"
+              >
+                MikeTheCue
+              </p>
+              <p
+                class="text-slate-500 dark:text-gray-400 text-xs font-medium truncate"
+              >
+                Wins: 310
+              </p>
+            </div>
+            <div class="text-right">
+              <p class="text-primary font-bold text-sm">11,500</p>
+              <button
+                class="bg-slate-100 dark:bg-white/5 text-slate-400 dark:text-gray-500 text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full mt-1"
+              >
+                Pending
+              </button>
+            </div>
+          </div>
+          <!-- Player Item -->
+          <div
+            class="flex items-center gap-4 bg-white dark:bg-surface-dark p-3 rounded-2xl shadow-sm border border-slate-100 dark:border-white/5"
+          >
+            <span
+              class="text-slate-400 dark:text-gray-500 font-bold w-6 text-center text-sm"
+              >06</span
+            >
+            <div
+              class="bg-center bg-no-repeat bg-cover rounded-full h-12 w-12 shrink-0 border border-slate-200 dark:border-white/10"
+              data-alt="Profile picture of User 6"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBWh5HXiWmLgxt4Jlyz1tVc68hOYK8J6s4YmrayOBACN_GXr6XBpLW1daQocXAGHs5FHHg8f_7voTJYROKKWhDRqfalAwurZ0lo-nhIltWxJSQP9lw9ABeEhQb1yxjEu1YJo6zfCgfM5Tdpuq1EeoJT0eQzdgOa_hzCFlUrxX40WbKzqRx1tEyMru7C8f_G7fGks-fvKIBjebTpkrIYrPtyi3cv3giFWT9bxzYJt2BWMK-mxiZ20QNdgLRTzizsGJjelcmcjmVBj0Bu');
+              "
+            ></div>
+            <div class="flex flex-col flex-1 min-w-0">
+              <p
+                class="text-slate-900 dark:text-white text-base font-semibold leading-tight truncate"
+              >
+                Jessica_Sharp
+              </p>
+              <p
+                class="text-slate-500 dark:text-gray-400 text-xs font-medium truncate"
+              >
+                Wins: 298
+              </p>
+            </div>
+            <div class="text-right">
+              <p class="text-primary font-bold text-sm">10,800</p>
+              <button
+                class="bg-primary/10 hover:bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full mt-1 transition-colors"
+              >
+                Challenge
+              </button>
+            </div>
+          </div>
+          <!-- Player Item -->
+          <div
+            class="flex items-center gap-4 bg-white dark:bg-surface-dark p-3 rounded-2xl shadow-sm border border-slate-100 dark:border-white/5"
+          >
+            <span
+              class="text-slate-400 dark:text-gray-500 font-bold w-6 text-center text-sm"
+              >07</span
+            >
+            <div
+              class="bg-center bg-no-repeat bg-cover rounded-full h-12 w-12 shrink-0 border border-slate-200 dark:border-white/10"
+              data-alt="Profile picture of User 7"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBIoOzNtsdkypMHl4iwgFadja_TPVsqDL6AytLu_eKZJGsyXMOleu9S-CCcbq8D4NI7IavJPU2QQniiIkIdPItyJiCufZmlCTBauG1M3EKFxQLhDC4Uqc53C0e1JZmVG7h0QXAG8x4nNhbtYFtfhEfUUpcB2jE7Vpq2LNJvhsZm3wIyNJTeoRmuBHQws3cnOhHAjTNU3HO0HJzkB0ydcH7IUt4d4RFAaUFnZRHNUIYzwBgk2Pl_jCIWev9QWg7MrYYhdAeQWgo5WFVz');
+              "
+            ></div>
+            <div class="flex flex-col flex-1 min-w-0">
+              <p
+                class="text-slate-900 dark:text-white text-base font-semibold leading-tight truncate"
+              >
+                Dr_Spin
+              </p>
+              <p
+                class="text-slate-500 dark:text-gray-400 text-xs font-medium truncate"
+              >
+                Wins: 250
+              </p>
+            </div>
+            <div class="text-right">
+              <p class="text-primary font-bold text-sm">9,420</p>
+              <button
+                class="bg-primary/10 hover:bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full mt-1 transition-colors"
+              >
+                Challenge
+              </button>
+            </div>
+          </div>
+          <!-- Spacer so the last item isn't hidden by the floating user bar -->
+          <div class="h-24 w-full"></div>
+        </div>
+      </main>
+      <!-- Current User Sticky Footer -->
+      <div class="fixed bottom-4 left-4 right-4 z-30 max-w-md mx-auto">
+        <div
+          class="bg-slate-900 dark:bg-[#1a3830] p-3 rounded-2xl shadow-xl border border-slate-700 dark:border-primary/30 flex items-center gap-4 backdrop-blur-md"
+        >
+          <span class="text-white font-bold w-6 text-center text-sm">42</span>
+          <div class="relative">
+            <div
+              class="bg-center bg-no-repeat bg-cover rounded-full h-12 w-12 shrink-0 border-2 border-primary"
+              data-alt="Your profile picture"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBgrhEuXe1yyRZFjshFeS-eR-WASPOhaWL-YpXXpWjiEo-nkjDYPYGoqWK27QZtw9Jmv_fuvuWb46ApF70N5VAuBL60gws2GIHcwsWvDlbCf-ru69MsBlPqA9W6_Rf6YNrIBP-O7kXOSNutB9OtHcr4wHgL2B_mZl0lS051TNulGDye8ZT52AJofDXQcZD4TVVqzBgMIr7g97AaLZpBJERJEvqZwTilRBXsrsna54B18P0dVz_mxVfT98GJc5QuL4uMTNxbrj3zNAZw');
+              "
+            ></div>
+            <div
+              class="absolute -bottom-1 -right-1 bg-primary rounded-full size-4 flex items-center justify-center border border-slate-900"
+            >
+              <span
+                class="material-symbols-outlined text-[10px] text-black font-bold"
+                >arrow_upward</span
+              >
+            </div>
+          </div>
+          <div class="flex flex-col flex-1 min-w-0">
+            <p class="text-white text-base font-bold leading-tight truncate">
+              You
+            </p>
+            <p class="text-gray-300 text-xs font-medium truncate">Top 15%</p>
+          </div>
+          <div class="text-right pr-2">
+            <p class="text-primary font-bold text-lg">4,500</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

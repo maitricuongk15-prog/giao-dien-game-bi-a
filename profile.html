@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Màn Hình Hồ Sơ Người Dùng</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Config -->
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#11d493",
+              "background-light": "#f6f8f7",
+              "background-dark": "#10221c",
+              "surface-dark": "#19332b",
+              "text-secondary": "#92c9b7",
+            },
+            fontFamily: {
+              display: ["Spline Sans", "sans-serif"],
+              body: ["Noto Sans", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              lg: "2rem",
+              xl: "3rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white antialiased selection:bg-primary selection:text-background-dark"
+  >
+    <div
+      class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-24"
+    >
+      <!-- Top App Bar -->
+      <div
+        class="sticky top-0 z-50 flex items-center bg-background-dark/95 backdrop-blur-md p-4 pb-2 justify-between border-b border-surface-dark/50"
+      >
+        <div
+          class="flex size-12 shrink-0 items-center cursor-pointer text-white hover:text-primary transition-colors"
+        >
+          <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+        </div>
+        <h2
+          class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center"
+        >
+          Hồ sơ cá nhân
+        </h2>
+        <div class="flex w-12 items-center justify-end">
+          <button
+            class="flex size-12 cursor-pointer items-center justify-center rounded-full bg-transparent text-white hover:bg-surface-dark transition-colors"
+          >
+            <span class="material-symbols-outlined text-[24px]">settings</span>
+          </button>
+        </div>
+      </div>
+      <!-- Profile Header -->
+      <div class="flex flex-col items-center px-4 pt-6 pb-2">
+        <div class="relative">
+          <div
+            class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-32 w-32 ring-4 ring-surface-dark shadow-[0_0_20px_rgba(17,212,147,0.2)]"
+            data-alt="Avatar of a cool billiards player with sunglasses"
+            style="
+              background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAzWEdOXJ-uip6-gxeLdsahb4FvxjeyEOMImti8J6HV13_GlAqwiVft1F5nCoaEu7eE4lhG_idEI8N2YtwRyG-1hfCiUA0t158yns9_3-TbJuraxiYis1pP285RxxA4tfdyFb4cDLvmzOpJWLq1t0tQQPqW8SAgY7JFbYa_h4OVxJaIdaXUTct4pVsw1Phai6DsBcN1FeUx_8qf40ULGttu8QH5YtPW8VYcRoR418lqy--veK6i7c9hMylVCsOu9K-P5bE0-HLUnkia');
+            "
+          ></div>
+          <div
+            class="absolute bottom-1 right-1 h-6 w-6 rounded-full bg-primary border-4 border-background-dark"
+            title="Online"
+          ></div>
+        </div>
+        <div class="mt-4 flex flex-col items-center justify-center">
+          <h1
+            class="text-white text-2xl font-bold leading-tight tracking-tight"
+          >
+            ProShooter99
+          </h1>
+          <div class="mt-1 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-[18px]"
+              >verified</span
+            >
+            <p class="text-text-secondary text-base font-medium">
+              Cấp 42 - Cá Mập
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- XP Progress Bar -->
+      <div class="flex flex-col gap-2 px-6 py-2">
+        <div class="flex justify-between items-end">
+          <span
+            class="text-text-secondary text-xs font-bold uppercase tracking-wider"
+            >Kinh nghiệm</span
+          >
+          <span class="text-white text-sm font-bold">750/1000 XP</span>
+        </div>
+        <div class="h-3 w-full rounded-full bg-surface-dark overflow-hidden">
+          <div
+            class="h-full rounded-full bg-primary shadow-[0_0_10px_#11d493]"
+            style="width: 75%"
+          ></div>
+        </div>
+      </div>
+      <!-- Action Buttons -->
+      <div class="flex justify-center gap-3 px-6 py-6 w-full max-w-md mx-auto">
+        <button
+          class="flex flex-1 items-center justify-center gap-2 rounded-full h-12 px-6 bg-primary hover:bg-primary/90 text-background-dark text-sm font-bold tracking-wide transition-transform active:scale-95 shadow-lg shadow-primary/20"
+        >
+          <span class="material-symbols-outlined text-[20px]">edit</span>
+          <span>Chỉnh sửa</span>
+        </button>
+        <button
+          class="flex flex-1 items-center justify-center gap-2 rounded-full h-12 px-6 bg-surface-dark hover:bg-[#23483c] text-white text-sm font-bold tracking-wide transition-transform active:scale-95 border border-[#23483c]"
+        >
+          <span class="material-symbols-outlined text-[20px]">share</span>
+          <span>Chia sẻ</span>
+        </button>
+      </div>
+      <!-- Stats Grid -->
+      <div class="px-4 py-2">
+        <h3 class="text-white text-lg font-bold mb-4 px-2">Thống kê</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <!-- Win Rate -->
+          <div
+            class="flex flex-col gap-1 p-4 rounded-xl bg-surface-dark border border-[#23483c]/50"
+          >
+            <div class="flex items-center gap-2 text-text-secondary mb-1">
+              <span class="material-symbols-outlined text-[20px]">percent</span>
+              <span class="text-xs font-bold uppercase">Tỷ lệ thắng</span>
+            </div>
+            <p class="text-2xl font-bold text-white">68.5%</p>
+            <p class="text-xs text-primary">+2.4% tuần này</p>
+          </div>
+          <!-- Total Games -->
+          <div
+            class="flex flex-col gap-1 p-4 rounded-xl bg-surface-dark border border-[#23483c]/50"
+          >
+            <div class="flex items-center gap-2 text-text-secondary mb-1">
+              <span class="material-symbols-outlined text-[20px]"
+                >sports_esports</span
+              >
+              <span class="text-xs font-bold uppercase">Số trận</span>
+            </div>
+            <p class="text-2xl font-bold text-white">1,240</p>
+            <p class="text-xs text-text-secondary">840 Thắng</p>
+          </div>
+          <!-- Balls Potted -->
+          <div
+            class="flex flex-col gap-1 p-4 rounded-xl bg-surface-dark border border-[#23483c]/50"
+          >
+            <div class="flex items-center gap-2 text-text-secondary mb-1">
+              <span class="material-symbols-outlined text-[20px]"
+                >sports_baseball</span
+              >
+              <span class="text-xs font-bold uppercase">Bi đã đưa</span>
+            </div>
+            <p class="text-2xl font-bold text-white">15.4K</p>
+            <p class="text-xs text-text-secondary">Trung bình 12/trận</p>
+          </div>
+          <!-- Streak -->
+          <div
+            class="flex flex-col gap-1 p-4 rounded-xl bg-surface-dark border border-[#23483c]/50 relative overflow-hidden group"
+          >
+            <div
+              class="absolute -right-4 -top-4 text-white/5 opacity-0 group-hover:opacity-100 transition-opacity"
+            >
+              <span class="material-symbols-outlined text-[100px]"
+                >local_fire_department</span
+              >
+            </div>
+            <div
+              class="flex items-center gap-2 text-text-secondary mb-1 relative z-10"
+            >
+              <span
+                class="material-symbols-outlined text-[20px] text-orange-500"
+                >local_fire_department</span
+              >
+              <span class="text-xs font-bold uppercase">Chuỗi thắng</span>
+            </div>
+            <p class="text-2xl font-bold text-white relative z-10">5</p>
+            <p class="text-xs text-orange-400 relative z-10">Đang cháy!</p>
+          </div>
+        </div>
+      </div>
+      <!-- Achievements / Badges -->
+      <div class="px-4 py-6">
+        <div class="flex justify-between items-center mb-4 px-2">
+          <h3 class="text-white text-lg font-bold">Thành tích</h3>
+          <a class="text-primary text-sm font-medium hover:underline" href="#"
+            >Xem tất cả</a
+          >
+        </div>
+        <div
+          class="flex gap-4 overflow-x-auto pb-4 px-2 snap-x scrollbar-hide -mx-2"
+        >
+          <!-- Badge 1 -->
+          <div
+            class="flex flex-col items-center gap-2 min-w-[80px] snap-center"
+          >
+            <div
+              class="h-16 w-16 rounded-full bg-gradient-to-br from-yellow-400 to-orange-600 p-0.5 shadow-lg shadow-orange-500/20"
+            >
+              <div
+                class="h-full w-full rounded-full bg-surface-dark flex items-center justify-center border-2 border-transparent bg-clip-padding"
+              >
+                <span
+                  class="material-symbols-outlined text-yellow-500 text-[32px]"
+                  >emoji_events</span
+                >
+              </div>
+            </div>
+            <span
+              class="text-xs text-center font-medium text-white max-w-[80px] leading-tight"
+              >Vô địch Tuần</span
+            >
+          </div>
+          <!-- Badge 2 -->
+          <div
+            class="flex flex-col items-center gap-2 min-w-[80px] snap-center"
+          >
+            <div
+              class="h-16 w-16 rounded-full bg-gradient-to-br from-purple-400 to-blue-600 p-0.5 shadow-lg shadow-purple-500/20"
+            >
+              <div
+                class="h-full w-full rounded-full bg-surface-dark flex items-center justify-center border-2 border-transparent bg-clip-padding"
+              >
+                <span
+                  class="material-symbols-outlined text-purple-400 text-[32px]"
+                  >military_tech</span
+                >
+              </div>
+            </div>
+            <span
+              class="text-xs text-center font-medium text-white max-w-[80px] leading-tight"
+              >Xạ Thủ</span
+            >
+          </div>
+          <!-- Badge 3 -->
+          <div
+            class="flex flex-col items-center gap-2 min-w-[80px] snap-center"
+          >
+            <div
+              class="h-16 w-16 rounded-full bg-gradient-to-br from-primary to-emerald-700 p-0.5 shadow-lg shadow-primary/20"
+            >
+              <div
+                class="h-full w-full rounded-full bg-surface-dark flex items-center justify-center border-2 border-transparent bg-clip-padding"
+              >
+                <span class="material-symbols-outlined text-primary text-[32px]"
+                  >verified</span
+                >
+              </div>
+            </div>
+            <span
+              class="text-xs text-center font-medium text-white max-w-[80px] leading-tight"
+              >Đại Gia</span
+            >
+          </div>
+          <!-- Badge 4 -->
+          <div
+            class="flex flex-col items-center gap-2 min-w-[80px] snap-center grayscale opacity-60"
+          >
+            <div
+              class="h-16 w-16 rounded-full bg-surface-dark border-2 border-[#23483c] flex items-center justify-center"
+            >
+              <span
+                class="material-symbols-outlined text-text-secondary text-[32px]"
+                >lock</span
+              >
+            </div>
+            <span
+              class="text-xs text-center font-medium text-text-secondary max-w-[80px] leading-tight"
+              >Huyền Thoại</span
+            >
+          </div>
+        </div>
+      </div>
+      <!-- Recent Matches -->
+      <div class="px-4 pb-4">
+        <h3 class="text-white text-lg font-bold mb-4 px-2">Lịch sử đấu</h3>
+        <div class="flex flex-col gap-3">
+          <!-- Match Item 1 (Win) -->
+          <div
+            class="flex items-center justify-between p-3 rounded-xl bg-surface-dark border-l-4 border-primary"
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="h-10 w-10 rounded-full bg-cover bg-center"
+                data-alt="Opponent avatar"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAq61qk6i9WzJPXoBT9J1QoNJRkbviOcGpQBUY7-lGm5VnVwmtM_7ehUqoDdmZ4XGgry63D2xeYCcRhRS-2DwZ2dQXAG0d6u37hZkZ4Z9mI3JNCqIj-BcZQQ_JFO9eHgjiVMj2yPCsLiSbejQmZzVDH-faSPmVqoqvufz5GWRuVIhIx3irkTZR5bs2N_ssiPSwStFZcId569Igl7yFZtSXMjSR9Ajl46ka6Q4alX1z6f2PyXa3X609Mes7jO50xhoysuLM0iyesYI81');
+                "
+              ></div>
+              <div class="flex flex-col">
+                <span class="text-white text-sm font-bold"
+                  >vs DragonSlayer</span
+                >
+                <span class="text-text-secondary text-xs">8-Ball • Hà Nội</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-end">
+              <span class="text-primary text-sm font-bold uppercase"
+                >Thắng</span
+              >
+              <span class="text-text-secondary text-xs">+25 XP</span>
+            </div>
+          </div>
+          <!-- Match Item 2 (Loss) -->
+          <div
+            class="flex items-center justify-between p-3 rounded-xl bg-surface-dark border-l-4 border-red-500"
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="h-10 w-10 rounded-full bg-cover bg-center"
+                data-alt="Opponent avatar"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBu4GfZnhLFy2i2yerFF3E0ffD4htMiGj4ga-RSwLbV3OBP2wx--NfDI7MU3b0B4ydKCKUVpSJJgzbh-qGQVqF5nfTMphQYsR3CIz3qr9On8d_oYbcREW0MNyOnEywWcjiEavb1N5Cx5nxJXkbhfI1GTNKLXWq1inB458Pkk2NQtpWpuovYHOc8eEUx6xdnn7VMGe2DEiq06cleoSdKI8aSAdTaXE10qbT1Nhca6MymrCjaudSIlGva__QL1AuI9X_Ixn_uOK__C0Gx');
+                "
+              ></div>
+              <div class="flex flex-col">
+                <span class="text-white text-sm font-bold">vs PoolQueen</span>
+                <span class="text-text-secondary text-xs"
+                  >9-Ball • Sài Gòn</span
+                >
+              </div>
+            </div>
+            <div class="flex flex-col items-end">
+              <span class="text-red-500 text-sm font-bold uppercase">Thua</span>
+              <span class="text-text-secondary text-xs">-10 XP</span>
+            </div>
+          </div>
+          <!-- Match Item 3 (Win) -->
+          <div
+            class="flex items-center justify-between p-3 rounded-xl bg-surface-dark border-l-4 border-primary"
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="h-10 w-10 rounded-full bg-cover bg-center"
+                data-alt="Opponent avatar"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD5Wsy--sikuIO6rakP_FeSiD0Khz0z3rbt9eZPSYzAQn_YXZJNReQ48hxEJ6W-OWvKg7tPt8YQnBbaNJbIjzfqTRQD6DfWGhk80eewLRgaHbEDobtAFc7L306AkjYDAiwzyuKiE-cYc7znZImq6pMMSpsYsTZkid8LljCdQk5NEnccU-PX7bbOXb0XFp-AnUJ7aJTfgactpvcX2TXaZmWRV7Ow6lRGlkzaXp8Y6OFiD5e2KK3ZBs2B1OKME0L33efApZv6dkB0nsw1');
+                "
+              ></div>
+              <div class="flex flex-col">
+                <span class="text-white text-sm font-bold">vs Rookie123</span>
+                <span class="text-text-secondary text-xs"
+                  >8-Ball • Đà Nẵng</span
+                >
+              </div>
+            </div>
+            <div class="flex flex-col items-end">
+              <span class="text-primary text-sm font-bold uppercase"
+                >Thắng</span
+              >
+              <span class="text-text-secondary text-xs">+30 XP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Bottom Navigation -->
+    <nav
+      class="fixed bottom-0 left-0 right-0 bg-white dark:bg-surface-dark border-t border-slate-200 dark:border-[#2a4535] px-6 py-3 pb-5 flex justify-between items-center z-20 shadow-[0_-4px_20px_rgba(0,0,0,0.2)]"
+    >
+      <a
+        class="flex flex-col items-center gap-1 text-primary group"
+        href="index.html"
+      >
+        <div class="relative">
+          <span
+            class="material-symbols-outlined !text-[28px] group-hover:scale-110 transition-transform"
+            >home</span
+          >
+          <span
+            class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full"
+          ></span>
+        </div>
+        <span class="text-[10px] font-bold tracking-wide">Home</span>
+      </a>
+      <a
+        class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary dark:hover:text-primary transition-colors group"
+        href="shop.html"
+      >
+        <span
+          class="material-symbols-outlined !text-[28px] group-hover:scale-110 transition-transform"
+        >
+          storefront
+        </span>
+        <span class="text-[10px] font-medium tracking-wide">Shop</span>
+      </a>
+
+      <a
+        class="flex flex-col items-center justify-center -mt-8 size-14 rounded-full bg-primary text-background-dark shadow-lg shadow-primary/40 hover:scale-105 active:scale-95 transition-all"
+        href="#"
+      >
+        <span class="material-symbols-outlined !text-[32px]"
+          >sports_esports</span
+        >
+      </a>
+      <a
+        class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary dark:hover:text-primary transition-colors group"
+        href="leaderboard.html"
+      >
+        <span
+          class="material-symbols-outlined !text-[28px] group-hover:scale-110 transition-transform"
+          >leaderboard</span
+        >
+        <span class="text-[10px] font-medium tracking-wide">Rank</span>
+      </a>
+      <a
+        class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary dark:hover:text-primary transition-colors group"
+        href="profile.html"
+      >
+        <span
+          class="material-symbols-outlined !text-[28px] group-hover:scale-110 transition-transform"
+          >inventory_2</span
+        >
+        <span class="text-[10px] font-medium tracking-wide">Cues</span>
+      </a>
+    </nav>
+  </body>
+</html>

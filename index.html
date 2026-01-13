@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Billiards Online - Main Screen</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#11d452",
+              "background-light": "#f6f8f6",
+              "background-dark": "#102216",
+              "surface-dark": "#1c3024",
+            },
+            fontFamily: {
+              display: ["Spline Sans", "sans-serif"],
+              body: ["Noto Sans", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "1rem",
+              lg: "1.5rem",
+              xl: "2rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+    <style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased h-screen flex flex-col overflow-hidden"
+  >
+    <header
+      class="flex items-center justify-between px-4 py-3 bg-background-light dark:bg-background-dark sticky top-0 z-10"
+    >
+      <div class="flex items-center gap-3">
+        <div class="relative group cursor-pointer">
+          <div
+            class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary"
+            data-alt="User profile avatar with cool sunglasses"
+            style="
+              background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAzb8BtFyFv7rxfn7fD0dwxm9SIz8vR_sDFy7SpJ86ICKj-Na2_95qApbB7fOHlFDhE923w6BUEVFS2Ws08FpBWNtdodhR4Ls9vrviJec4o9nNkpoJAjDPVM060_1euYdfy2LMW_9jATSxCn7MRE-pcI0if8vFyJrG697STfsMZtiEi6dg0jpXKTp4ClVmn8Gev8OgFrWOOCtBqCchuD8QBc9WgjhO5RS99dIz9PkXdh3SMFMqX0_dvq-y0nxpD_1kY6JMqFqcFWzo9');
+            "
+          ></div>
+          <div
+            class="absolute bottom-0 right-0 size-3 bg-primary rounded-full border-2 border-background-dark"
+          ></div>
+        </div>
+        <div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+            Chào mừng,
+          </p>
+          <h2 class="text-base font-bold leading-none tracking-tight">
+            Cường mai
+          </h2>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          class="flex items-center justify-center size-10 rounded-full bg-slate-200 dark:bg-surface-dark text-slate-700 dark:text-white hover:bg-slate-300 dark:hover:bg-[#2a4535] transition-colors relative"
+        >
+          <span class="material-symbols-outlined !text-[24px]"
+            >notifications</span
+          >
+          <span
+            class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-surface-dark"
+          ></span>
+        </button>
+        <button
+          class="flex items-center justify-center size-10 rounded-full bg-slate-200 dark:bg-surface-dark text-slate-700 dark:text-white hover:bg-slate-300 dark:hover:bg-[#2a4535] transition-colors"
+        >
+          <span class="material-symbols-outlined !text-[24px]">menu</span>
+        </button>
+      </div>
+    </header>
+    <main class="flex-1 overflow-y-auto overflow-x-hidden pb-24">
+      <div class="px-4 py-2">
+        <div
+          class="relative w-full h-[220px] rounded-xl overflow-hidden shadow-lg group"
+        >
+          <div
+            class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+            data-alt="Close up of billiards table with balls racked and cue stick"
+            style="
+              background-image: linear-gradient(
+                  0deg,
+                  rgba(0, 0, 0, 0.7) 0%,
+                  rgba(0, 0, 0, 0.2) 100%
+                ),
+                url('https://lh3.googleusercontent.com/aida-public/AB6AXuBdNuqYYQ2ZgIqSyKM1qem2yUMvvlEMktSFxgq7-rmobPYUFcFvEMVghUjPmKxxh2mOqvrEkCZeYDaz9606QV0bGkcse_eP7beHUwXcPTOuMHk46w32ZuMnX5w74ry4dvIKoZGSMQ9zmWzYaHeBayk9NpqTbsyUPIWk6Wo3lXe0boqz7vuj3MGc08PUukQOavxV2gESIPaUlj0pm9LBvfprB2het39cSBPA_wQG2wxMo1j6nVS9ZTDrhJ4QZ1HteXnn2bmlBJtxpcES');
+            "
+          ></div>
+          <div class="absolute inset-0 flex flex-col justify-end p-5">
+            <div class="mb-4">
+              <span
+                class="inline-block px-2 py-1 mb-2 text-xs font-bold text-black uppercase bg-primary rounded-md tracking-wider"
+                >Chơi ngay</span
+              >
+              <h2 class="text-3xl font-bold text-white leading-tight mb-1">
+                Bắt đầu trận đấu
+              </h2>
+              <p class="text-slate-200 text-sm font-medium opacity-90">
+                Tạo phòng chơi hoặc tham gia trò chơi ngẫu nhiên ngay lập tức.
+              </p>
+            </div>
+            <div class="flex gap-3">
+              <a
+                class="flex-1 flex items-center justify-center h-12 gap-2 bg-primary hover:bg-[#0eb545] active:scale-95 transition-all text-background-dark font-bold text-base rounded-full shadow-[0_4px_12px_rgba(17,212,82,0.4)]"
+                href="createroom.html"
+              >
+                <span class="material-symbols-outlined !text-[20px]"
+                  >add_circle</span
+                >
+                Tạo phòng
+              </a>
+              <a
+                class="flex-1 flex items-center justify-center h-12 gap-2 bg-white hover:bg-slate-100 active:scale-95 transition-all text-slate-900 font-bold text-base rounded-full shadow-lg"
+                href="match.html"
+              >
+                <span class="material-symbols-outlined !text-[20px]"
+                  >shuffle</span
+                >
+                Vào nhanh
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-4">
+        <div class="flex gap-3 px-4 overflow-x-auto no-scrollbar pb-2">
+          <a
+            class="flex items-center justify-center h-9 px-5 rounded-full bg-primary text-background-dark font-bold text-sm shrink-0 shadow-sm transition-colors"
+          >
+            Tất cả phòng
+          </a>
+          <a
+            class="flex items-center justify-center h-9 px-5 rounded-full bg-slate-200 dark:bg-surface-dark text-slate-700 dark:text-slate-300 font-medium text-sm shrink-0 border border-transparent dark:border-[#2a4535] transition-colors"
+          >
+            Bạn bè
+          </a>
+        </div>
+      </div>
+      <div class="mt-2 px-4 flex flex-col gap-4">
+        <div class="flex items-center justify-between pt-2">
+          <h3 class="text-xl font-bold dark:text-white">Phòng khả dụng</h3>
+          <button class="text-primary text-sm font-semibold hover:underline">
+            Xem tất cả
+          </button>
+        </div>
+        <div
+          class="flex flex-col bg-white dark:bg-surface-dark rounded-xl p-4 shadow-sm border border-slate-100 dark:border-[#2a4535]"
+        >
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span
+                class="flex h-2 w-2 rounded-full bg-primary animate-pulse"
+              ></span>
+              <span
+                class="text-xs font-bold text-primary tracking-wide uppercase"
+                >Đang chờ</span
+              >
+            </div>
+            <span
+              class="text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-[#102216] px-2 py-1 rounded-md"
+              >8-Ball • 500 Coins</span
+            >
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+              <div
+                class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 shrink-0 border-2 border-slate-100 dark:border-[#2a4535]"
+                data-alt="Avatar of user Sarah"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC2qBN4sMONi13m-r8Om9WUU0cZY7yitRKZkBjCk3WvkxHJqK6UnAPgkF4kOD5JqPMDDzQFNb01U2JuHvEgorJP1BBPiGm3dugGVayEhosJHkM_Y8ogApNs3BMOzd-FkTLpR-wFUmGCCAC0cl4cQ9rJvG0QmDT7UKba_rmf2qnuFv66weEC49_V_u99fTNj8RxlFSfZ12CrtWmzO7wxsgHoc3VfODPcfftqhcQmdYSjMRPm9nfPgSBSKl2ZXy9wnCmqZy-I0ZR_R1pB');
+                "
+              ></div>
+              <div class="flex flex-col min-w-0">
+                <h4
+                  class="text-base font-bold text-slate-900 dark:text-white truncate"
+                >
+                  Sarah's Lounge
+                </h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+                  Room #402 • 1/2 Players
+                </p>
+              </div>
+            </div>
+            <button
+              class="shrink-0 h-9 px-5 bg-slate-900 dark:bg-[#2a4535] text-white text-sm font-bold rounded-full hover:bg-slate-800 dark:hover:bg-[#355542] transition-colors"
+            >
+              Vào
+            </button>
+          </div>
+        </div>
+        <div
+          class="flex flex-col bg-white dark:bg-surface-dark rounded-xl p-4 shadow-sm border border-slate-100 dark:border-[#2a4535]"
+        >
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="flex h-2 w-2 rounded-full bg-yellow-500"></span>
+              <span
+                class="text-xs font-bold text-yellow-500 tracking-wide uppercase"
+                >Bắt đầu</span
+              >
+            </div>
+            <span
+              class="text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-[#102216] px-2 py-1 rounded-md"
+              >9-Ball • 1K Coins</span
+            >
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+              <div
+                class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 shrink-0 border-2 border-slate-100 dark:border-[#2a4535]"
+                data-alt="Avatar of user Mike"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDkGo8a4C3QQLCWRuvs6-PnReKBPiDXgZCr-1qxq96uNkF1OqapJwE0PeRLwHrTkKAJD7xzdeTcErEiCEa7ymUrvw5DDzpRY1H2Gz3UF_osSI7wvd6nTA12f6HwnHhFlvgUOSMPXLjwacSnpmxiJ-I0n-Iou-rIwixdx8EyBj-qXjlQBUA00m7lAnP3RflBLdyOzkbEwX9NkGgdxOzlj591zl7bnwQfLuZ-ACaj-mOUzRkkvtPEWfIrxHdDlQd_UQL-zljx-xKDdsP3');
+                "
+              ></div>
+              <div class="flex flex-col min-w-0">
+                <h4
+                  class="text-base font-bold text-slate-900 dark:text-white truncate"
+                >
+                  High Rollers Only
+                </h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+                  Room #882 • 2/2 Players
+                </p>
+              </div>
+            </div>
+            <button
+              class="shrink-0 h-9 px-5 bg-slate-900 dark:bg-[#2a4535] text-white text-sm font-bold rounded-full hover:bg-slate-800 dark:hover:bg-[#355542] transition-colors"
+            >
+              Vào
+            </button>
+          </div>
+        </div>
+        <div
+          class="flex flex-col bg-white dark:bg-surface-dark rounded-xl p-4 shadow-sm border border-slate-100 dark:border-[#2a4535]"
+        >
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span
+                class="flex h-2 w-2 rounded-full bg-primary animate-pulse"
+              ></span>
+              <span
+                class="text-xs font-bold text-primary tracking-wide uppercase"
+                >Đang chờ</span
+              >
+            </div>
+            <span
+              class="text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-[#102216] px-2 py-1 rounded-md"
+              >Snooker • Free</span
+            >
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+              <div
+                class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 shrink-0 border-2 border-slate-100 dark:border-[#2a4535]"
+                data-alt="Avatar of user Kevin"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDvR1lDC1RjaaU_onQSuykfhM7G3zuwPIbWL2mwvyspKVYSI3gOefVVbPu5PfV2K1Dp6YFrwi0QcwY9ke1GEdFQFLXs-uwjvl0baKYXRFzg1YIaiBmNoeVwugbbyo3-7Kd1X2-aqSdJfjgMqKrLhkp8zXfTJBrEGQvuyYPV20ud-s1dD76jUuaI5To8bRFq6qPW6FYIOS3BXLw8h2Sclqj2xPMLUeS3P4A2G8-uf6Rhe9cNfhiTuarUZ5EmdshznJ70DG38oNHIPX76');
+                "
+              ></div>
+              <div class="flex flex-col min-w-0">
+                <h4
+                  class="text-base font-bold text-slate-900 dark:text-white truncate"
+                >
+                  Chơi với máy
+                </h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+                  Room #105 • 1/2 Players
+                </p>
+              </div>
+            </div>
+            <button
+              class="shrink-0 h-9 px-5 bg-slate-900 dark:bg-[#2a4535] text-white text-sm font-bold rounded-full hover:bg-slate-800 dark:hover:bg-[#355542] transition-colors"
+            >
+              Vào
+            </button>
+          </div>
+        </div>
+        <div
+          class="flex flex-col bg-white dark:bg-surface-dark rounded-xl p-4 shadow-sm border border-slate-100 dark:border-[#2a4535]"
+        >
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="flex h-2 w-2 rounded-full bg-red-500"></span>
+              <span
+                class="text-xs font-bold text-red-500 tracking-wide uppercase"
+                >Full</span
+              >
+            </div>
+            <span
+              class="text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-[#102216] px-2 py-1 rounded-md"
+              >8-Ball • 200 Coins</span
+            >
+          </div>
+          <div class="flex items-center justify-between gap-3 opacity-60">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+              <div
+                class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 shrink-0 border-2 border-slate-100 dark:border-[#2a4535]"
+                data-alt="Avatar of user TuanAn"
+                style="
+                  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDU72tIht9viiYTLvzcgMkw_5R6EHGjWF_3eWoZK2h7tF7BbU8B62RX5kLH5x7gmQqqX_xhMpJZo-INVYcVMgQKmYtlbqwXHrq0vDbBXNbyEfNVOIfjnPYbx_ykr8E8qkLLXMQ_XUEbyzjkVaOhcaPcUuw0BSl5I78aaNNMtmyBkY--CZ-Cp8xkU05IYzeBmVZ9bFHNGKl6YHJ4kmHMHaXnC52dt77_0Xo6Anl3CqZlMHfG1CU2h1URGpJeqsHMqwpRjy3UbgqnRW0z');
+                "
+              ></div>
+              <div class="flex flex-col min-w-0">
+                <h4
+                  class="text-base font-bold text-slate-900 dark:text-white truncate"
+                >
+                  Pro League Quals
+                </h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+                  Room #392 • 2/2 Players
+                </p>
+              </div>
+            </div>
+            <button
+              class="shrink-0 h-9 px-5 bg-slate-300 dark:bg-[#1a2e23] text-slate-500 dark:text-slate-400 text-sm font-bold rounded-full cursor-not-allowed"
+              disabled=""
+            >
+              Full
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="h-6"></div>
+    </main>
+    <nav
+      class="fixed bottom-0 left-0 right-0 bg-white dark:bg-surface-dark border-t border-slate-200 dark:border-[#2a4535] px-6 py-3 pb-5 flex justify-between items-center z-20 shadow-[0_-4px_20px_rgba(0,0,0,0.2)]"
+    >
+      <a class="flex flex-col items-center gap-1 text-primary group" href="#">
+        <div class="relative">
+          <span
+            class="material-symbols-outlined !text-[28px] group-hover:scale-110 transition-transform"
+            >home</span
+          >
+          <span
+            class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full"
+          ></span>
+        </div>
+        <span class="text-[10px] font-bold tracking-wide">Home</span>
+      </a>
+      <a
+        class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary dark:hover:text-primary transition-colors group"
+        href="shop.html"
+      >
+        <span
+          class="material-symbols-outlined !text-[28px] group-hover:scale-110 transition-transform"
+        >
+          storefront
+        </span>
+        <span class="text-[10px] font-medium tracking-wide">Shop</span>
+      </a>
+
+      <a
+        class="flex flex-col items-center justify-center -mt-8 size-14 rounded-full bg-primary text-background-dark shadow-lg shadow-primary/40 hover:scale-105 active:scale-95 transition-all"
+        href="#"
+      >
+        <span class="material-symbols-outlined !text-[32px]"
+          >sports_esports</span
+        >
+      </a>
+      <a
+        class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary dark:hover:text-primary transition-colors group"
+        href="leaderboard.html"
+      >
+        <span
+          class="material-symbols-outlined !text-[28px] group-hover:scale-110 transition-transform"
+          >leaderboard</span
+        >
+        <span class="text-[10px] font-medium tracking-wide">Rank</span>
+      </a>
+      <a
+        class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary dark:hover:text-primary transition-colors group"
+        href="profile.html"
+      >
+        <span
+          class="material-symbols-outlined !text-[28px] group-hover:scale-110 transition-transform"
+          >inventory_2</span
+        >
+        <span class="text-[10px] font-medium tracking-wide">Cues</span>
+      </a>
+    </nav>
+  </body>
+</html>
